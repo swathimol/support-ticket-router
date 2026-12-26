@@ -53,3 +53,10 @@ git init -b main && git add . && git commit -m "Initial commit"
 git remote add origin https://github.com/<you>/support-ticket-router.git
 git push -u origin main
 ```
+
+
+<img width="538" height="415" alt="image" src="https://github.com/user-attachments/assets/66c10dbd-fdb7-45b0-9a8b-10d2139b6849" />
+
+<img width="467" height="407" alt="image" src="https://github.com/user-attachments/assets/6581a74c-6f35-4d5a-843e-b843b63a869a" />
+<img width="515" height="408" alt="image" src="https://github.com/user-attachments/assets/3d2b547a-cfae-4ce8-8e64-b4e7da21962c" />
+<img width="495" height="395" alt="image" src="https://github.com/user-attachments/assets/55533946-2167-4c32-ae66-4beea41252bc" />
