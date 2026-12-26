@@ -1,0 +1,24 @@
+{
+  "category": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "threshold": 0.6,
+    "coverage": 1.0,
+    "auto_accuracy": 1.0
+  },
+  "priority": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "threshold": 0.6,
+    "coverage": 1.0,
+    "auto_accuracy": 1.0
+  },
+  "sentiment": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "threshold": 0.6,
+    "coverage": 1.0,
+    "auto_accuracy": 1.0
+  },
+  "latency_ms_per_ticket": 1.5810460003558546
+}

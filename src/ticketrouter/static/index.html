@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ticket router</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f4,#17202a);--card:light-dark(#fff,#202c38);--ink:light-dark(#17202a,#eef1f4);--auto:#16805a;--esc:#c2410c}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;max-width:640px;margin:auto;padding:24px}
+textarea,input,button{font:inherit;width:100%;box-sizing:border-box;padding:10px;margin-bottom:8px}
+#slip{background:var(--card);border-left:12px solid var(--auto);padding:16px}#slip.esc{border-color:var(--esc)}
+dt{font-weight:600}dd{margin:0 0 8px}
+</style>
+<h1>Where should this ticket go?</h1>
+<textarea id="t" rows="5" aria-label="Ticket text">I am really frustrated. I was charged twice for invoice INV-4821. I need this fixed today.</textarea>
+<input id="k" type="password" placeholder="API key (only if the server requires one)" aria-label="API key">
+<button id="b">Route ticket</button><div id="slip" hidden></div>
+<script>
+b.onclick=async()=>{slip.hidden=false;slip.textContent="Routing…";
+try{const r=await fetch("/v1/tickets/route",{method:"POST",headers:{"Content-Type":"application/json","X-API-Key":k.value},body:JSON.stringify({text:t.value})});
+if(!r.ok)throw Error(r.status===401?"Check the API key.":"Enter 3 to 5000 characters.");
+const d=await r.json();slip.className=d.escalate?"esc":"";slip.textContent="";
+const add=(n,v)=>{const a=document.createElement("dt"),c=document.createElement("dd");a.textContent=n;c.textContent=v;slip.append(a,c)};
+add("Send to",d.queue);for(const n of["category","priority","sentiment"])add(n,`${d[n].label} (${(d[n].confidence*100).toFixed(0)}% confidence)`);
+add("Found in text",d.entities.map(e=>`${e.label}: ${e.text}`).join(", ")||"Nothing");add("Why a person is needed",d.reasons.join(", ")||"Not needed")}
+catch(e){slip.textContent=e.message}};
+</script></html>
